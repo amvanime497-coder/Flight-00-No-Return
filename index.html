@@ -400,11 +400,26 @@ const grad=(a,b,c)=>cv(4,512,k=>{const g=k.createLinearGradient(0,0,0,512);g.add
 const dayBg=grad('#14499c','#69b4f5','#ffe3c2'),stormBg=grad('#05070f','#1b2236','#4a3040'),flashBg=new T.Color(0x8fa3c8),inBg=new T.Color(0xbfe4ff);
 const sea=cv(1024,1024,k=>{k.fillStyle='#1f6f9f';k.fillRect(0,0,1024,1024);for(let i=0;i<26;i++){const x=80+Math.random()*860,y=80+Math.random()*860;for(const[c,m]of[['#63c7c4',1.35],['#e8d79a',1.1],['#3f8f4f',.9],['#2c6b3a',.45]]){k.fillStyle=c;k.beginPath();for(let a=0;a<6.3;a+=.5){const q=(22+(i%5)*9)*m*(1+Math.sin(a*3+i)*.25);k.lineTo(x+Math.cos(a)*q*1.5,y+Math.sin(a)*q)}k.fill()}}});
 sea.wrapS=sea.wrapT=T.RepeatWrapping;sea.repeat.set(2,2);const land=mesh(new T.PlaneGeometry(260,260),new T.MeshBasicMaterial({map:sea}),0,-16,-60,sky);land.rotation.x=-Math.PI/2;
-const puff=cv(256,128,k=>{for(let i=0;i<60;i++){const x=50+Math.random()*156,y=60+Math.random()*30-(1-Math.abs(x-128)/90)*22,q=16+Math.random()*22,g=k.createRadialGradient(x,y,0,x,y,q);g.addColorStop(0,'#ffffffcc');g.addColorStop(1,'#ffffff00');k.fillStyle=g;k.fillRect(x-q,y-q,q*2,q*2)}});
-
-const glow=(col,size,x,y,z,op)=>{const c=document.createElement('canvas');c.width=c.height=128;const k=c.getContext('2d'),gr=k.createRadialGradient(64,64,4,64,64,64);gr.addColorStop(0,col+'ff');gr.addColorStop(.45,col+'cc');gr.addColorStop(1,col+'00');k.fillStyle=gr;k.fillRect(0,0,128,128);const o=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),transparent:true,opacity:op,depthWrite:false}));o.position.set(x,y,z);o.scale.set(size,size,1);sky.add(o);return o};
-glow('#fff3b0',9,-9,6,-22,1);glow('#ffffff',3,-9,6,-21.9,1);
-const clouds=[...Array(34)].map((_,i)=>{const c=new T.Sprite(new T.SpriteMaterial({map:puff,transparent:true,depthWrite:false}));c.position.set(Math.random()*64-32,i<24?-6-Math.random()*3:Math.random()*9-1,-9-Math.random()*22);const q=4+Math.random()*6;c.scale.set(q,q*.45,1);sky.add(c);return c});
+// awan bertekstur: gumpalan bulat + noise, atas terang dan bawah kebiruan
+const awan=seed=>{const W=512,H=256,c=document.createElement('canvas');c.width=W;c.height=H;const k=c.getContext('2d'),img=k.createImageData(W,H);
+let s=seed*9301+7;const acak=()=>(s=(s*16807)%2147483647)/2147483647;
+const G=Array.from({length:4096},acak),g=(x,y)=>G[(x&63)+(y&63)*64],halus=t=>t*t*(3-2*t),
+noise=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),u=halus(x-i),v=halus(y-j);return(g(i,j)*(1-u)+g(i+1,j)*u)*(1-v)+(g(i,j+1)*(1-u)+g(i+1,j+1)*u)*v},
+fbm=(x,y)=>noise(x,y)*.5+noise(x*2,y*2)*.25+noise(x*4,y*4)*.15+noise(x*8,y*8)*.1;
+const B=[];for(let i=0;i<11;i++){const t=(i+.5)/11,tengah=Math.sin(t*Math.PI),r=24+tengah*46+acak()*16;B.push([80+t*352+(acak()-.5)*30,178-r*.55-acak()*tengah*30,r])}
+const isi=(x,y)=>{let m=0;for(const[bx,by,r]of B){const d=1-Math.hypot(x-bx,(y-by)*1.1)/r;if(d>m)m=d}return m};
+for(let y=0;y<H;y++)for(let x=0;x<W;x++){const n=fbm(x/38,y/38),dx=x+(n-.5)*44,dy=y+(fbm(x/30+17,y/30+5)-.5)*44;
+let a=Math.min(1,Math.max(0,(isi(dx,dy)+(n-.5)*.35)*3.2));a*=Math.min(1,Math.max(0,(200-dy)/34))*Math.min(1,isi(dx,dy)*5);
+const atas=Math.min(1,Math.max(0,(isi(dx,dy)-isi(dx-10,dy-22))*1.8+.45)),bawah=Math.min(1,Math.max(0,(dy-95)/90));
+const L=Math.min(1,Math.max(0,.72+(atas-.5)*.6-bawah*.55+(n-.5)*.25)),o=(y*W+x)*4;
+img.data[o]=158+L*97;img.data[o+1]=180+L*74;img.data[o+2]=214+L*39;img.data[o+3]=a*a*(3-2*a)*245}
+k.putImageData(img,0,0);return new T.CanvasTexture(c)};
+const AWAN=[1,2,3,4].map(awan);
+// matahari: inti putih menyilaukan + pendar hangat yang memudar halus
+const surya=(stop,size,z)=>{const c=document.createElement('canvas');c.width=c.height=256;const k=c.getContext('2d'),gr=k.createRadialGradient(128,128,0,128,128,128);for(const[p,w]of stop)gr.addColorStop(p,w);k.fillStyle=gr;k.fillRect(0,0,256,256);const o=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),transparent:true,depthWrite:false}));o.position.set(-9,6,z);o.scale.set(size,size,1);sky.add(o);return o};
+surya([[0,'rgba(255,214,140,.75)'],[.18,'rgba(255,196,110,.38)'],[.45,'rgba(255,180,100,.12)'],[1,'rgba(255,170,90,0)']],22,-22);
+surya([[0,'#fff'],[.2,'#fff'],[.25,'rgba(255,246,205,.95)'],[.36,'rgba(255,222,140,.45)'],[1,'rgba(255,200,100,0)']],7,-21.9);
+const clouds=[...Array(34)].map((_,i)=>{const c=new T.Sprite(new T.SpriteMaterial({map:AWAN[i%4],transparent:true,depthWrite:false}));c.position.set(Math.random()*64-32,i<24?-6-Math.random()*3:Math.random()*9-1,-9-Math.random()*22);const q=4+Math.random()*6;c.scale.set(q*1.25,q*.625,1);sky.add(c);return c});
 const fire=[...Array(70)].map(()=>{const f=mesh(new T.IcosahedronGeometry(.2,1),new T.MeshBasicMaterial({color:rnd([0xffd27a,0xff6a2a,0xff8c2a,0x2a2226]),transparent:true,depthWrite:false}),0,0,0,ext);f.t=Math.random();f.visible=false;return f});
 
 /* ==== narasi intro ==== */
