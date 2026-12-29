@@ -45,10 +45,12 @@ button.p{background:var(--am);border-color:var(--am);color:#201400}
 #dlg{bottom:calc(env(safe-area-inset-bottom,0px) + 8px);touch-action:pan-y}
 #ov{overflow:auto;justify-content:safe center;touch-action:pan-y}
 @media(max-width:480px),(max-height:480px){body{font-size:13px}button{font-size:13px;padding:9px 11px}#who canvas{width:56px;height:56px}#dlg{max-height:62%}#ov{gap:8px;padding:12px}}
+#camsp{position:fixed;right:calc(env(safe-area-inset-right,0px) + 10px);top:calc(env(safe-area-inset-top,0px) + 62px);font-size:12px;padding:7px 10px;opacity:.85}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="hud" class="hide"><div id="info"></div><button id="note">Catatan</button></div>
 <div id="joy" class="hide"><div id="knob"></div></div>
+<button id="camsp" class="hide">Kamera</button>
 <button id="act" class="p hide"></button>
 <div id="dlg" class="hide"><div id="who"></div><p id="say"></p><div id="ch"></div></div>
 <div id="ov"><img src="/icons/logo.png" alt="Flight 00: No Return" id="logo"><h1 class="hide">Flight 00: No Return</h1><p>Pesawat ini akan meledak. Hanya kamu yang tampaknya ingat. Temukan pelakunya sebelum waktu habis.</p><p>Gerak: analog atau WASD. Lihat sekeliling: geser layar.</p><button class="p" id="go" disabled>Memuat karakter…</button></div>
@@ -277,7 +279,7 @@ const fire=[...Array(70)].map(()=>{const f=mesh(new T.IcosahedronGeometry(.2,1),
 
 let mode='title',time=0,loop=0,it=0,culprit,ally,clues,wit,near,yaw=0,pitch=0,left=0,trust=0,talked=false;
 function boom(){try{const a=new AudioContext(),b=a.createBuffer(1,a.sampleRate*2,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);const s=a.createBufferSource(),f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=500;s.buffer=b;s.connect(f).connect(a.destination);s.start()}catch(e){}}
-function ui(on){for(const i of['hud','joy'])$(i).classList.toggle('hide',!on);$('act').classList.add('hide')}
+function ui(on){for(const i of['hud','joy','camsp'])$(i).classList.toggle('hide',!on);$('act').classList.add('hide')}
 function talk(p,text,opts){mode='talk';ui(false);joy.x=joy.y=0;$('knob').style.transform='';$('dlg').classList.remove('hide');
 const w=$('who');w.innerHTML='';if(p){const c=document.createElement('canvas');c.width=c.height=170;const pc=new T.PerspectiveCamera(32,cam.aspect,.05,20),hp=p.o.localToWorld(p.hp.clone()),fw=V(0,0,-.7).applyQuaternion(p.o.quaternion);pc.position.copy(hp).add(fw);pc.lookAt(hp);R.render(scene,pc);const q=R.domElement,z=Math.min(q.width,q.height)*.8;c.getContext('2d').drawImage(q,(q.width-z)/2,(q.height-z)/2,z,z,0,0,170,170);const h=document.createElement('h2');h.textContent=p.n;const s=document.createElement('div');s.textContent=p.r+(p.t?` — sepatu ${p.t[0]}, ${p.t[1]}, ${p.t[2]}, ${p.t[3]}, ${p.t[4]}`:'');const d=document.createElement('div');d.append(h,s);w.append(c,d)}
 $('say').textContent=text;const b=$('ch');b.innerHTML='';for(const[l,f]of opts){const e=document.createElement('button');e.textContent=l;e.onclick=f;b.append(e)}}
@@ -355,8 +357,10 @@ $('note').onclick=()=>{if(mode=='walk')talk(null,(clues.length?clues.map((c,i)=>
 const joy={x:0,y:0},keys={};let jid=null,lid=null,lx=0,ly=0;
 function jm(e){const r=$('joy').getBoundingClientRect();let x=(e.clientX-r.left-60)/45,y=(e.clientY-r.top-60)/45,l=Math.max(1,Math.hypot(x,y));joy.x=x/l;joy.y=y/l;$('knob').style.transform=`translate(${joy.x*40}px,${joy.y*40}px)`}
 $('joy').onpointerdown=e=>{jid=e.pointerId;jm(e)};
-$('c').onpointerdown=e=>{lid=e.pointerId;lx=e.clientX;ly=e.clientY};
-addEventListener('pointermove',e=>{if(e.pointerId===jid)jm(e);if(e.pointerId===lid&&mode=='walk'){yaw+=(e.clientX-lx)*.006;pitch=Math.max(-.8,Math.min(.6,pitch+(e.clientY-ly)*.004));lx=e.clientX;ly=e.clientY}});
+let dy_=0,dp_=0,sp=1;const SP=[['lambat',.65],['sedang',1],['cepat',1.5]];try{const v=+localStorage.getItem('cam');if(SP[v])sp=v}catch(e){}
+const cs=$('camsp'),label=()=>cs.textContent='Kamera: '+SP[sp][0];label();cs.onclick=()=>{sp=(sp+1)%3;label();try{localStorage.setItem('cam',sp)}catch(e){}};
+$('c').onpointerdown=e=>{if(lid!==null)return;try{$('c').setPointerCapture(e.pointerId)}catch(_){}lid=e.pointerId;lx=e.clientX;ly=e.clientY};
+addEventListener('pointermove',e=>{if(e.pointerId===jid)jm(e);if(e.pointerId===lid&&mode=='walk'){const g=3.4*SP[sp][1]/Math.max(360,Math.min(innerWidth,900));dy_-=(e.clientX-lx)*g;dp_-=(e.clientY-ly)*g*.7;lx=e.clientX;ly=e.clientY}});
 const up=e=>{if(e.pointerId===jid){jid=null;joy.x=joy.y=0;$('knob').style.transform=''}if(e.pointerId===lid)lid=null};addEventListener('pointerup',up);addEventListener('pointercancel',up);
 addEventListener('keydown',e=>{keys[e.code]=1;if(e.code=='KeyE')interact()});addEventListener('keyup',e=>keys[e.code]=0);
 
@@ -372,7 +376,8 @@ const cv0=R.domElement,pr=R.getPixelRatio();if(innerWidth&&innerHeight&&(Math.ab
 if(!isFinite(yaw))yaw=1.35;if(!isFinite(pitch))pitch=-.1;if(!isFinite(cam.position.x+cam.position.y+cam.position.z))cam.position.set(0,1.4,1.3);
 for(const d of doors){if(d.z==-2&&mode=='intro'&&it>=18&&it<29){d.open=Math.min(1,d.open+dt*2);d.leaf.forEach((l,i)=>l.position.x=(i?1:-1)*(.31+d.open*.6));continue}if(!d.wc&&mode=='intro'&&it>=29){d.leaf.forEach((l,i)=>l.position.x=(i?1:-1)*.91);continue}const want=d.wc?wc&&wc.open:mode=='walk'&&Math.abs(cam.position.z-d.z)<1.6;d.open+=((want?1:0)-d.open)*Math.min(1,dt*6);d.leaf.forEach((l,i)=>l.position.x=(i?1:-1)*(.31+d.open*.6))}
 
-let burn=false,storm=false,panic=0;cam.fov=70;
+let burn=false,storm=false,panic=0;cam.fov=cam.aspect<1?80:70;
+if(mode=='walk'){const k=1-Math.exp(-dt*22);yaw+=dy_*k;pitch=Math.max(-.7,Math.min(.55,pitch+dp_*k));dy_*=1-k;dp_*=1-k}else dy_=dp_=0;
 if(mode=='title'||mode=='intro'||mode=='boom')it+=dt;
 const t=mode=='intro'?it:0,out=mode=='title'||mode=='boom'||(mode=='intro'&&(t<6||t>=37)),say=x=>{if($('cap').textContent!=x)$('cap').textContent=x};
 burn=mode=='boom'||t>=37;const inFire=t>=29&&t<37;storm=burn||t>=12;panic=t>=12&&t<37?1:0;
@@ -411,7 +416,7 @@ cam.updateProjectionMatrix();
 if(mode=='walk'||mode=='talk'){left-=dt;if(left<=0)fail('Waktu habis.')}
 if(mode=='walk'){
 const f=(keys.KeyW||0)-(keys.KeyS||0)-joy.y,r=(keys.KeyD||0)-(keys.KeyA||0)+joy.x,v=2.2*dt;
-const c=cam.position;const lim=c.z<-20.4?.4:c.z>25?.6:.45;c.x=Math.max(-lim,Math.min(lim,c.x+(-Math.sin(yaw)*f+Math.cos(yaw)*r)*v));c.z=Math.max(-21.9,Math.min(wc.open?26.4:24.6,c.z+(-Math.cos(yaw)*f-Math.sin(yaw)*r)*v));if(Math.hypot(f,r)>.1)bob+=dt*9;c.y=1.45+Math.sin(bob)*.022;
+const c=cam.position;const lim=c.z<-20.4?.4:c.z>25?.6:.45;c.x=Math.max(-lim,Math.min(lim,c.x+(-Math.sin(yaw)*f+Math.cos(yaw)*r)*v));c.z=Math.max(-21.9,Math.min(wc.open?26.4:24.6,c.z+(-Math.cos(yaw)*f-Math.sin(yaw)*r)*v));if(Math.hypot(f,r)>.1)bob+=dt*9;c.y=1.45+Math.sin(bob)*.008;
 let best=9;near=null;for(const p of P){const dx=p.o.position.x-c.x,dz=p.o.position.z-c.z,d=Math.hypot(dx,dz),dot=(-Math.sin(yaw)*dx-Math.cos(yaw)*dz)/d,score=d-dot;if(d<1.9&&dot>.3&&score<best){best=score;near=p}}
 nearWC=c.z>23.7&&Math.abs(yaw%6.283)>1.9&&Math.abs(yaw%6.283)<4.4;
 if(c.z<-21&&!near)near={n:'Kopilot'};
