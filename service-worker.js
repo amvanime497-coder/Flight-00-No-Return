@@ -1,4 +1,4 @@
-const CACHE_NAME = 'penerbangan-417-v27';
+const CACHE_NAME = 'penerbangan-417-v28';
 const APP_SHELL = [
   '/',
   '/index.html',
