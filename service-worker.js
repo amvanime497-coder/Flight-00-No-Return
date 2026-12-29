@@ -1,4 +1,4 @@
-const CACHE_NAME = 'penerbangan-417-v22';
+const CACHE_NAME = 'penerbangan-417-v25';
 const APP_SHELL = [
   '/',
   '/index.html',
@@ -14,7 +14,7 @@ const APP_SHELL = [
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    await cache.addAll(APP_SHELL);
+    await cache.addAll(APP_SHELL.map(u => new Request(u, { cache: 'reload' })));
     // Cache library 3D saat online agar kunjungan berikutnya lebih tahan gangguan.
     const libraries = [
       'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
@@ -46,6 +46,17 @@ self.addEventListener('fetch', event => {
   if (url.origin === self.location.origin || url.hostname === 'cdnjs.cloudflare.com' || url.hostname === 'cdn.jsdelivr.net') {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
+      const isPage = request.mode === 'navigate' || url.pathname.endsWith('.html');
+      // Halaman game: ambil dari internet dulu supaya update langsung terpakai; cache hanya saat offline.
+      if (isPage) {
+        try {
+          const fresh = await fetch(request.url, { cache: 'no-store' });
+          if (fresh.ok) cache.put(request, fresh.clone());
+          return fresh;
+        } catch (_) {
+          return (await cache.match(request)) || (await cache.match('/index.html')) || Response.error();
+        }
+      }
       const cached = await cache.match(request);
       if (cached) return cached;
       try {
