@@ -477,8 +477,8 @@ const c=culprit,F=[`Pelakunya ${c.g=='L'?'laki-laki':'perempuan'}.`,`Dia pakai s
 P.forEach(p=>{p.clue=null;p.asked={}});wit.forEach((p,i)=>p.clue=[F[i],F[i+4]]);
 ext.visible=true;fire.forEach(f=>f.visible=false)}
 
-function wake(){vo.pause();for(const q of people)q.o.visible=true;for(const q of runners)q.g.visible=false;if(co){co.visible=gun.visible=false}ext.visible=false;cam.position.set(0,1.4,1.3);yaw=1.35;pitch=-.1;left=900;
-const b=P[0];talk(null,`Kamu tersentak bangun. Keringat bercucuran. Kabin masih utuh. Jam tanganmu: 14.10, Selasa, 29 Desember. Ledakan terjadi pukul 14.25. (Putaran ${loop})`,[['"Mas, sebenarnya apa yang terjadi?"',()=>talk(b,'Lu ngomong apa sih? Tidur baru sebentar udah ngigau.',[['"Pesawat ini bakal meledak!"',()=>talk(b,'Hah? Jangan bercanda soal begituan. Sana cuci muka.',[['Cari tahu sendiri',walk]])]])]])}
+function wake(){vo.pause();for(const q of people)q.o.visible=true;for(const q of runners)q.g.visible=false;if(co){co.visible=gun.visible=false}ext.visible=false;cam.position.set(0,1.4,1.3);yaw=1.35;pitch=-.1;left=600;
+const b=P[0];talk(null,`Kamu tersentak bangun. Keringat bercucuran. Kabin masih utuh. Jam tanganmu: 14.15, Selasa, 29 Desember. Ledakan terjadi pukul 14.25. (Putaran ${loop})`,[['"Mas, sebenarnya apa yang terjadi?"',()=>talk(b,'Lu ngomong apa sih? Tidur baru sebentar udah ngigau.',[['"Pesawat ini bakal meledak!"',()=>talk(b,'Hah? Jangan bercanda soal begituan. Sana cuci muka.',[['Cari tahu sendiri',walk]])]])]])}
 
 function accuse(p){talk(p,`Kamu yakin menuduh ${p.n}? Kalau salah, pesawat meledak.`,[['Ya, dia pelakunya',()=>{
 if(p===culprit)screen('Pesawat selamat',`${p.n} diringkus dan alat peledaknya diamankan. Kamu berhasil pada putaran ${loop}.`,'Main lagi, pelaku baru',()=>{loop=0;start()});else fail(`${p.n} bukan pelakunya.`)}],['Belum, pikirkan lagi',walk]])}
@@ -505,7 +505,7 @@ const D={
 'Anton':['Anton, sales. Kebanyakan makan sambal di bandara.','Bolak-balik ke toilet belakang. Serius.','Perut saya melilit. Kamu mau gantikan?'],
 'Dewi':['Dewi… ini pertama kalinya aku naik pesawat sendirian.','Pegang sandaran kursi terus, nggak berani ke mana-mana.','Aku fobia terbang. Setiap guncangan rasanya mau pingsan.']};
 const DENY={'Bayu':'Guncangan apaan? Dari tadi anteng. Lu ngigau kali.','Dimas':'Maksudnya? Penerbangan kita mulus sejak tadi. Mungkin Anda bermimpi.','Serka Budi':'Tidak ada kejadian apa-apa. Kamu baru bangun tidur, kan?','Rudi':'Apa sih? Nggak ada apa-apa. Jangan ngawur.','Pak Harjo':'Guncangan yang mana, Nak? Mungkin kamu mengigau.','Bu Ratmi':'Tidak ada apa-apa, Nak. Kamu mimpi buruk, ya?','Bu Lina':'Hah? Maksudmu apa? Teh saya saja tidak tumpah.','Tasya':'Guncangan? Videoku mulus-mulus aja. Kamu mimpi kali.','Anton':'Maksudmu apa? Yang berguncang cuma perut saya.','Dewi':'G-guncangan? Belum ada… jangan nakut-nakutin, dong.'};
-const ASK={"Bayu": ["Gue ngapain aja sebelum bangun?", "Tidur. Tapi sekitar 14.05 kaki gue keinjek mas yang mondar-mandir.", "Ada yang berubah di sekitar kursi kita?", "Bagasi atas depan sempat dibuka orang. Gue kira pramugara."], "Nadia": ["Urutan kejadian yang kamu ingat?", "Guncangan, masker turun, kopilot bicara soal teror, tembakan, lalu api.", "Menurutmu kita harus mulai dari mana?", "Cek alibi mas yang bolak-balik. Ketuk toiletnya, buktikan sendiri."], "Dimas": ["Siapa yang paling sering berdiri?", "Penumpang ekonomi yang bilang sakit perut. Berkali-kali ke belakang.", "Kalau toilet tidak dijawab, boleh dibuka?", "Tanyai dulu beberapa kali. Kalau tetap hening, baru buka."], "Serka Budi": ["Apa tanda orang mau berbuat nekat?", "Sering cek jam, menjauh dari tasnya, ceritanya berubah-ubah.", "Bapak lihat senjata?", "Belum. Tapi jaket tebal di kabin sepanas ini patut dicurigai."], "Rudi": ["Kalau bukan Mas, siapa yang aneh?", "Orang yang pura-pura santai. Panik itu wajar, santai tidak.", "Mas lihat apa di lorong?", "Seseorang jalan cepat ke belakang, lalu duduk sendirian."], "Pak Harjo": ["Bagaimana cara tahu orang berbohong, Pak?", "Tanyakan hal yang bisa kamu periksa. Pintu, misalnya.", "Gelisah berarti bersalah?", "Belum tentu, Nak. Orang jujur juga bisa gemetar."], "Bu Ratmi": ["Ibu dengar apa dari arah belakang?", "Pintu toilet bunyi, tapi Ibu tidak lihat ada yang masuk.", "Ada yang bajunya mencolok?", "Ibu perhatikan yang bajunya gelap, mondar-mandir terus."], "Bu Lina": ["Waktu nonton, Ibu lihat siapa lewat?", "Mas yang mulas itu, lalu pramugara. Filmnya sampai saya jeda.", "Ada barang ditinggal?", "Sempat lihat tas kecil, tapi tidak tahu punya siapa."], "Tasya": ["Rekamanmu menunjukkan apa?", "Ada orang berdiri lama di lorong belakang, mukanya buram.", "Jam berapa itu?", "Sekitar 14.06, delapan menit sebelum jam 14.14."], "Anton": ["Kenapa bolak-balik terus?", "Mulas! Tapi toiletnya ada orang terus.", "Kamu yakin ada orang di toilet?", "Yakin... pintunya terkunci. Ketuk saja kalau tidak percaya."], "Dewi": ["Apa yang bikin kamu sampai berkeringat?", "Fobia terbang. Aku juga dengar orang berbisik di belakangku.", "Bisikannya soal apa?", "Cuma dengar kata \"empat belas\"... maaf, aku merem."]};
+const ASK={"Bayu": ["Gue ngapain aja sebelum bangun?", "Tidur. Tapi sekitar 14.10 kaki gue keinjek mas yang mondar-mandir.", "Ada yang berubah di sekitar kursi kita?", "Bagasi atas depan sempat dibuka orang. Gue kira pramugara."], "Nadia": ["Urutan kejadian yang kamu ingat?", "Guncangan, masker turun, kopilot bicara soal teror, tembakan, lalu api.", "Menurutmu kita harus mulai dari mana?", "Cek alibi mas yang bolak-balik. Ketuk toiletnya, buktikan sendiri."], "Dimas": ["Siapa yang paling sering berdiri?", "Penumpang ekonomi yang bilang sakit perut. Berkali-kali ke belakang.", "Kalau toilet tidak dijawab, boleh dibuka?", "Tanyai dulu beberapa kali. Kalau tetap hening, baru buka."], "Serka Budi": ["Apa tanda orang mau berbuat nekat?", "Sering cek jam, menjauh dari tasnya, ceritanya berubah-ubah.", "Bapak lihat senjata?", "Belum. Tapi jaket tebal di kabin sepanas ini patut dicurigai."], "Rudi": ["Kalau bukan Mas, siapa yang aneh?", "Orang yang pura-pura santai. Panik itu wajar, santai tidak.", "Mas lihat apa di lorong?", "Seseorang jalan cepat ke belakang, lalu duduk sendirian."], "Pak Harjo": ["Bagaimana cara tahu orang berbohong, Pak?", "Tanyakan hal yang bisa kamu periksa. Pintu, misalnya.", "Gelisah berarti bersalah?", "Belum tentu, Nak. Orang jujur juga bisa gemetar."], "Bu Ratmi": ["Ibu dengar apa dari arah belakang?", "Pintu toilet bunyi, tapi Ibu tidak lihat ada yang masuk.", "Ada yang bajunya mencolok?", "Ibu perhatikan yang bajunya gelap, mondar-mandir terus."], "Bu Lina": ["Waktu nonton, Ibu lihat siapa lewat?", "Mas yang mulas itu, lalu pramugara. Filmnya sampai saya jeda.", "Ada barang ditinggal?", "Sempat lihat tas kecil, tapi tidak tahu punya siapa."], "Tasya": ["Rekamanmu menunjukkan apa?", "Ada orang berdiri lama di lorong belakang, mukanya buram.", "Jam berapa itu?", "Sekitar 14.06, delapan menit sebelum jam 14.14."], "Anton": ["Kenapa bolak-balik terus?", "Mulas! Tapi toiletnya ada orang terus.", "Kamu yakin ada orang di toilet?", "Yakin... pintunya terkunci. Ketuk saja kalau tidak percaya."], "Dewi": ["Apa yang bikin kamu sampai berkeringat?", "Fobia terbang. Aku juga dengar orang berbisik di belakangku.", "Bisikannya soal apa?", "Cuma dengar kata \"empat belas\"... maaf, aku merem."]};
 function interact(){if(mode!='walk')return;if(nearWC)return knock();const p=near;if(!p)return;talker=p;talkT=performance.now()/1000;
 if(p.n=='Kapten Arman'||p.n=='Kopilot')return talk(p.n=='Kopilot'?null:p,'(Mata tetap ke instrumen) Kami sedang menerbangkan pesawat. Urusan penumpang lewat pramugara.',[['Baik, permisi',walk]]);
 if(p===ally&&!p.join)return talk(p,'Kamu juga ingat ledakannya? Kita cari bareng, lalu temui pramugara.',[['Ajak bergabung',()=>{p.join=true;menu()}],['Nanti dulu',walk]]);
@@ -538,8 +538,8 @@ const MOTIF={dendam:'Maskapai ini menutup kasus yang menewaskan kakakku. Tidak a
 const CERITA={'Bayu':'Aku lagi merem, kebangun gara-gara kepala kejedot. Orang bertopeng datang dari pintu depan.','Dimas':'Saya sedang menghitung baki. Kopilot keluar, masker turun, lalu tembakan dari arah VIP.','Serka Budi':'Satu pistol, pelurunya sedikit. Itu pengalih. Ancaman aslinya sudah ada di dalam kabin.','Rudi':'Aku lagi nulis pesan marah buat bos, terus DOR. Kopilot jatuh duluan.','Pak Harjo':'Kacamata saya lepas. Saya cuma dengar dia teriak dari depan, lalu bau hangus.','Bu Ratmi':'Ibu peluk undangan wisuda. Orang-orang lari ke belakang, ada asap.','Bu Lina':'Teh saya tumpah. Sebelum tembakan, ada orang berdiri memeriksa jam berkali-kali.','Tasya':'Videoku sempat ngerekam: pistol dulu, baru api. Tapi rekamannya hilang pas aku bangun.','Anton':'Aku antre toilet. Ada yang keluar buru-buru, lalu dunia meledak.','Dewi':'Aku nunduk di kursi. Yang kuingat suara pintu VIP, lalu dua tembakan.'};
 const BOHONG=['Masker tidak turun sama sekali, aku yakin. Si bertopeng datang dari belakang, dekat toilet.','Apinya duluan, baru ada tembakan. Si bertopeng keluar dari kokpit.'];
 const QUEST={'Bu Ratmi':['Undangan wisuda anak Ibu hilang. Ibu tidak bisa mikir sebelum ketemu.','undangan wisuda',-6,'Terima kasih, Nak. Ibu harus sampai melihat dia diwisuda.'],'Serka Budi':['Foto anakku jatuh entah di mana. Cari dulu, baru kita bicara.','foto anak Serka Budi',1,'Aku janji pulang hari ini. Baik, dengarkan.'],'Rudi':['Surat PHK-ku hilang. Kalau dibaca orang, aku disangka macam-macam.','surat PHK Rudi',13,'Marah sama kantor, bukan sama penumpang. Oke, aku cerita.']};
-const JADWAL=[[120,-6,'memindahkan tas di bagasi VIP'],[390,23.5,'mengendap ke arah toilet'],[660,-20,'mendekati pintu kokpit']];
-const RAHASIA=['Jam tanganmu selalu berhenti di 14.10, saat turbulensi pertama.','Yang ingat hanyalah mereka yang duduk dekat kotak kargo eksperimen saat meledak.','Manifes kargo: “osilator medan waktu”. Ledakan bom memicunya.','Putaran hanya berhenti kalau osilator tidak pernah ikut meledak.'];
+const JADWAL=[[80,-6,'memindahkan tas di bagasi VIP'],[260,23.5,'mengendap ke arah toilet'],[440,-20,'mendekati pintu kokpit']];
+const RAHASIA=['Jam tanganmu selalu berhenti di 14.15, saat turbulensi pertama.','Yang ingat hanyalah mereka yang duduk dekat kotak kargo eksperimen saat meledak.','Manifes kargo: “osilator medan waktu”. Ledakan bom memicunya.','Putaran hanya berhenti kalau osilator tidak pernah ikut meledak.'];
 let S={},walker=null,obs={},coret={},F=[],fake=[];
 const vis=['sepatu','tas','kepala','wajah','leher'];
 function bersih(){if(walker){cab.remove(walker.g);walker.who.o.scale.setScalar(1);walker=null}walkerZ=99}
@@ -587,9 +587,9 @@ if(S.kargo&&!S.kargoCek&&dekat(21))return['Buka panel kargo',()=>{S.kargoCek=1;c
 let lt=0,aksiT=null;
 (function cerita(ms){requestAnimationFrame(cerita);const dt=Math.min(.05,(ms-lt)/1000)||0;lt=ms;if(S.land&&mode=='title')ext.position.y=Math.max(-2.5,ext.position.y-dt*.5);
 if((tzT-=dt)<=0)tz.textContent='';tz.classList.toggle('hide',!tz.textContent);
-if(mode=='walk'&&S.motif){const t=900-left,e=JADWAL[S.ev];
+if(mode=='walk'&&S.motif){const t=600-left,e=JADWAL[S.ev];
 if(e&&t>=e[0]&&!walker){S.ev++;const who=culprit,a=standing(who.model);a.g.position.set(.05,0,who.z);walker={g:a.g,j:gait(a.g,a.B),who,to:e[1],aksi:e[2],wait:12,back:false};who.o.scale.setScalar(.001);kabar('Kamu mendengar seseorang bangkit dari kursinya…')}
-else if(!walker&&!S.decoy&&t>=260){S.decoy=true;const who=rnd(wit),a=standing(who.model);a.g.position.set(.05,0,who.z);walker={g:a.g,j:gait(a.g,a.B),who,to:who.z>0?18:-12,aksi:'berjalan',wait:6,back:false};who.o.scale.setScalar(.001);kabar('Ada penumpang berjalan di lorong.')}
+else if(!walker&&!S.decoy&&t>=180){S.decoy=true;const who=rnd(wit),a=standing(who.model);a.g.position.set(.05,0,who.z);walker={g:a.g,j:gait(a.g,a.B),who,to:who.z>0?18:-12,aksi:'berjalan',wait:6,back:false};who.o.scale.setScalar(.001);kabar('Ada penumpang berjalan di lorong.')}
 if(walker){const w=walker,goal=w.back?w.who.z:w.to,d=goal-w.g.position.z;walkerZ=w.g.position.z;if(Math.abs(d)>.1){w.g.position.z+=Math.sign(d)*Math.min(Math.abs(d),dt*1.7);w.g.rotation.y=d>0?Math.PI:0;w.ph=(w.ph||0)+dt*7;step(w.j,w.ph,1)}else{step(w.j,0,0);if(w.back)bersih();else if((w.wait-=dt)<=0)w.back=true}}}
 const a=mode=='walk'&&S.motif?titik():null;tb.classList.toggle('hide',!a);if(a){tb.textContent=a[0];tb.onclick=a[1]}})(0);
 
@@ -600,61 +600,127 @@ const css=document.createElement('style');css.textContent=`#fin{position:fixed;i
 #fin .bar{background:#000;height:9vh;display:flex;align-items:center;justify-content:center;font-weight:700;letter-spacing:.02em}
 #fin .bawah{background:linear-gradient(#0000,#000d 30%);padding:28px 12px calc(env(safe-area-inset-bottom,0px) + 16px);pointer-events:auto;max-height:62vh;overflow:auto}
 #fin p{max-width:640px;margin:0 auto 10px;line-height:1.5;white-space:pre-line}#fin button{margin:4px;padding:12px 18px;min-width:76px;font-size:16px;touch-action:none;user-select:none}
-#fin .meter{height:14px;max-width:420px;margin:8px auto;background:#fff3;border-radius:7px;position:relative;overflow:hidden}#fin .meter i{position:absolute;top:0;bottom:0}`;document.head.append(css);
-let el,atas,teks,isi,jalan=null,kamera=null,aktor=null,landasan=null,ac,mulai=0,salah=0;
+#fin .meter{height:14px;max-width:420px;margin:8px auto;background:#fff3;border-radius:7px;position:relative;overflow:hidden}#fin.lari .bawah{pointer-events:none;background:none;padding-left:150px}#fin .meter i{position:absolute;top:0;bottom:0}`;document.head.append(css);
+let el,atas,teks,isi,jalan=null,kamera=null,aktor=null,landasan=null,ac,mulai=0,salah=0,prop=[],korban=null,cek=null,urut=null,petunjuk='';
+const taruh=(g,c,x,y,z)=>{const m=new T.Mesh(g,new T.MeshBasicMaterial({color:c}));m.position.set(x,y,z);scene.add(m);prop.push(m);return m};
 const bunyi=(f,d,type='sine',v=.2)=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+d)}catch(e){}};
 const getar=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
 const r0=R.render.bind(R);let lalu=performance.now();
-R.render=(s,c)=>{const n=performance.now(),dt=Math.min(.05,(n-lalu)/1000);lalu=n;if(el){if(jalan)jalan(dt);if(kamera){kamera(dt);cam.updateProjectionMatrix()}}r0(s,c)};
+R.render=(s,c)=>{const n=performance.now(),dt=Math.min(.05,(n-lalu)/1000);lalu=n;if(el){if(mode=='final')panik();else diam();if(jalan)jalan(dt);if(kamera){kamera(dt);cam.updateProjectionMatrix()}}r0(s,c)};
 const lihat=(px,py,pz,x,y,z,fov=62)=>{cam.position.set(px,py,pz);cam.lookAt(x,y,z);cam.fov=fov};
+const teriak=['AAAA!!','TOLONG!','ASTAGA!','LARI!','JANGAN!','YA ALLAH!'].map(w=>{const c=document.createElement('canvas');c.width=256;c.height=96;const k=c.getContext('2d');k.fillStyle='#fff';k.fillRect(6,10,244,72);k.fillStyle='#c4161c';k.font='bold 40px sans-serif';k.textAlign='center';k.fillText(w,128,60);const s=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c)}));s.scale.set(.42,.16,1);s.visible=false;scene.add(s);return s});
+let jam=0;function panik(){jam+=.016;express(jam,1);const z=cam.position.z;
+for(const q of people){const g=Math.sin(jam*11+q.i*2);q.o.rotation.z=g*.07;for(const b of q.pan)b.b.quaternion.copy(b.a).slerp(b.z,.75+g*.25)}
+const dekat=P.filter(q=>q!==culprit&&(!korban||q!==korban.who)&&Math.abs(q.o.position.z-z)<7&&Math.abs(q.o.position.z-z)>1.2);
+teriak.forEach((s,i)=>{const q=dekat[i];s.visible=!!q&&Math.sin(jam*3+i*2.1)>-.2;if(q)s.position.set(q.o.position.x,1.75+Math.sin(jam*9+i)*.04,q.o.position.z)});
+hemi.color.set(Math.sin(jam*7)>0?0xff7068:0xffd8d0);hemi.intensity=.75}
+const diam=()=>teriak.forEach(s=>s.visible=false);
+const arah3=(o,n,c,x,y,z)=>{if(!o[n]||!o[c])return;let r=o[n];while(r.parent&&r.parent!==cab&&r.parent!==scene)r=r.parent;aim(o[n],o[c],V(x,y,z).applyQuaternion(r.quaternion))};
+const sisi=(s,S)=>Math.sign(s.w(S+'UpperArm').x-s.w('Pelvis').x);
+function pistol(){const g=new T.Group(),m=c=>new T.MeshStandardMaterial({color:c,metalness:.7,roughness:.35}),tambah=(geo,c,x,y,z)=>{const o=new T.Mesh(geo,m(c));o.position.set(x,y,z);g.add(o);return o};
+tambah(new T.BoxGeometry(.035,.045,.2),0x3a3f47,0,.02,.04);tambah(new T.CylinderGeometry(.011,.011,.05,10),0x111111,0,.022,.16).rotation.x=Math.PI/2;
+tambah(new T.BoxGeometry(.032,.11,.05),0x16181c,0,-.052,-.03).rotation.x=.3;tambah(new T.TorusGeometry(.022,.004,6,14),0x222222,0,-.025,.025).rotation.y=Math.PI/2;scene.add(g);prop.push(g);return g}
 function panel(judul,t,tombol=[]){atas.textContent=judul;teks.textContent=t;isi.innerHTML='';return tombol.map(([l,f])=>{const b=document.createElement('button');b.textContent=l;if(f)b.onclick=f;isi.append(b);return b})}
 function meter(){const m=document.createElement('div');m.className='meter';isi.prepend(m);return(kiri,lebar,warna)=>{let i=document.createElement('i');i.style.cssText=`left:${kiri}%;width:${lebar}%;background:${warna}`;m.append(i);return i}}
-function bersihkan(){jalan=kamera=null;if(el){el.remove();el=null}if(aktor){cab.remove(aktor.g);culprit.o.scale.setScalar(1);aktor=null}if(landasan){scene.remove(landasan);landasan=null}walkerZ=99;ext.position.y=40}
-function kalah(why){const p=culprit;bersihkan();salah++;$('fl').style.opacity=0;bunyi(60,1.2,'sawtooth',.5);getar(600);screen('Gagal',why,'Ulangi dari penangkapan',()=>{$('ov').classList.add('hide');klimaks(p)})}
+function bersihkan(){diam();jalan=kamera=null;prop.forEach(o=>scene.remove(o));prop=[];if(korban){cab.remove(korban.g);korban.who.o.scale.setScalar(1);korban=null}$('joy').classList.add('hide');joy.x=joy.y=0;if(el){el.remove();el=null}if(aktor){cab.remove(aktor.g);culprit.o.scale.setScalar(1);aktor=null}if(landasan){scene.remove(landasan);landasan=null}walkerZ=99;ext.position.y=40}
+function kalah(why){const p=culprit;bersihkan();salah++;const ulang=cek&&cek.name=='bom'?'bom':'kejar';$('fl').style.opacity=0;bunyi(60,1.2,'sawtooth',.5);getar(600);screen('Gagal',why,ulang=='bom'?'Restart dari bom toilet':'Restart dari kejar-kejaran',()=>{klimaks(p);window.__tes[ulang]()})}
 // dialog sinematik, lanjut dengan tombol
 function adegan(baris,selesai){let i=0;const maju=()=>{if(i>=baris.length)return selesai();const[j,t,k]=baris[i++];if(k)kamera=k;bunyi(90,.25,'triangle',.3);panel(j,t,[['Lanjut',maju]])};maju()}
 
 function klimaks(p){bersihkan();mode='final';ui(false);$('dlg').classList.add('hide');$('ov').classList.add('hide');
 el=document.createElement('div');el.id='fin';el.innerHTML='<div class="bar"></div><div class="bawah"><p></p><div></div></div>';document.body.append(el);atas=el.firstChild;teks=el.querySelector('p');isi=teks.nextSibling;
 const a=standing(p.model),z0=p.z,tujuan=z0>8?-18:19,arah=Math.sign(tujuan-z0);a.g.position.set(.05,0,z0);aktor={g:a.g,j:gait(a.g,a.B)};p.o.scale.setScalar(.001);walkerZ=z0;
-const hadap=d=>a.g.rotation.y=d>0?Math.PI:0;hadap(arah);
+const hadap=d=>a.g.rotation.y=d>0?Math.PI:0;hadap(-arah);
 const dekat=r=>()=>{const z=a.g.position.z;lihat(.25,1.55,z+arah*r,0,1.4,z,50)};
 adegan([['Tertangkap?',`Kamu menunjuk ${p.n}. Seluruh kabin mendadak sunyi.`,dekat(2)],
 [p.n,'“…Di putaran ke berapa kamu akhirnya tahu?”',dekat(.9)],
 [p.n,'Tangannya keluar dari saku: pemicu bom. “Sekali tekan, kita ulang lagi. Bedanya, kali ini aku juga akan ingat.”',dekat(1.4)]],()=>kejar());
 
-// 1. kejar-kejaran
-function kejar(){let pz=0,kj=-2.2,t=0,langkah=0;const L=Math.abs(tujuan-z0);
-const lari=()=>{kj+=.55;bunyi(140,.07,'square',.12)};
-panel('KEJAR DIA!',`${p.n} lari ke ${tujuan>0?'panel kargo':'kokpit'}! Tekan LARI secepat mungkin (atau spasi).`,[['LARI',null]])[0].onpointerdown=lari;
-const spasi=e=>{if(e.code=='Space'&&!e.repeat){e.preventDefault();lari()}};addEventListener('keydown',spasi);
-const bar=meter()(0,0,'#ff5a4f');
-jalan=dt=>{t+=dt;if(t<1)return;pz+=dt*2.1;kj=Math.max(-3,kj);const z=z0+arah*Math.min(pz,L),saya=Math.min(pz,L)-(pz-kj);a.g.position.z=walkerZ=z;hadap(arah);step(aktor.j,pz*5,1);
-const jarak=pz-kj;bar.style.width=Math.max(0,100-jarak*28)+'%';if((langkah+=dt)>.45){langkah=0;bunyi(55,.15,'sine',.5)}
-if(jarak<.8){removeEventListener('keydown',spasi);return rebut()}if(pz>=L){removeEventListener('keydown',spasi);kalah(`${p.n} lebih dulu sampai dan menekan pemicunya.`)}};
-kamera=()=>{const z=a.g.position.z,j=Math.max(.8,pz-kj);lihat(Math.sin(t*11)*.04,1.6+Math.abs(Math.sin(t*11))*.05,z-arah*j,0,1.2,z+arah,75)}}
+window.__tes={kejar,nego:()=>sandera(a.g.position.z),bom:()=>bom(),darat};
+// 1. kejar-kejaran pakai analog
+function kejar(){jalan=kamera=null;prop.forEach(o=>scene.remove(o));prop=[];cek=kejar;
+const tj=z0>2?-19:22,ar=Math.sign(tj-z0),L=Math.abs(tj-z0);let pz=0,me=-2.5,x=0,t=0,pusing=0,langkah=0,guncang=0,sirene=0,sirene2=false;
+a.g.position.set(0,0,z0);a.g.rotation.set(0,ar>0?0+Math.PI:0,0);
+const halang=[];for(let d=3,i=0;d<L-2;d+=3.6,i++){const sisi=i%2?.27:-.27;const m=taruh(new T.BoxGeometry(.36,.55,.3),i%3?0x7a4a2a:0x2b3a55,sisi,2,z0+ar*d);m.visible=false;halang.push({d,x:sisi,m,v:0,jatuh:false})}
+panel('KEJAR DIA!','Dorong analog ke ATAS untuk lari, geser kiri-kanan untuk menghindari koper. (Keyboard: WASD)');const bar=meter()(0,100,'#3ecf6a');
+el.classList.add('lari');$('joy').classList.remove('hide');$('joy').style.zIndex=40;
+jalan=dt=>{t+=dt;if(t<1.2)return;pz=Math.min(L,pz+dt*2.1);pusing-=dt;
+const maju=Math.max(0,(keys.KeyW||keys.ArrowUp?1:0)-joy.y),samping=joy.x+(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);
+const lama=me;me+=maju*dt*(pusing>0?.8:2.9);x=Math.max(-.4,Math.min(.4,x+samping*dt*1.4));
+for(const o of halang)if(lama<o.d-.35&&me>=o.d-.35&&Math.abs(x*-ar-o.x)<.3){pusing=1;me=o.d-.7;bunyi(80,.3,'sawtooth',.4);getar(200)}
+for(const o of halang){if(pz>o.d+.3&&!o.jatuh){o.jatuh=o.m.visible=true}if(o.jatuh&&o.m.position.y>.28){o.v+=9*dt;o.m.position.y=Math.max(.28,o.m.position.y-o.v*dt);o.m.rotation.z+=dt*7;if(o.m.position.y==.28){o.m.rotation.set(0,.4,0);bunyi(65,.35,'square',.35);guncang=.35;getar(120)}}}
+guncang=Math.max(0,guncang-dt);if((sirene+=dt)>.55){sirene=0;bunyi(sirene2?620:830,.45,'square',.06);sirene2=!sirene2}
+atas.textContent=t%5<2.5?`${p.n}: “MINGGIR! JANGAN IKUTI AKU!”`:'KEJAR DIA!';const z=z0+ar*pz;a.g.position.z=walkerZ=z;a.g.position.x=Math.sin(pz*2)*.09;if(pz<L)step(aktor.j,pz*5,1);const jarak=pz-me;bar.style.width=Math.max(0,100-jarak/8*100)+'%';
+if(maju>.2&&(langkah+=dt)>.3){langkah=0;bunyi(60,.12,'sine',.45)}
+if(jarak>8)return akhiriLari(()=>kalah('Dia terlalu jauh dan sempat memicu bomnya.'));
+if(jarak<1.3||pz>=L)akhiriLari(()=>sandera(z,ar))};
+kamera=()=>{const zz=z0+ar*me;lihat(x*-ar+(Math.random()-.5)*guncang*.25,1.55+Math.abs(Math.sin(me*5))*.11+(Math.random()-.5)*guncang*.2,zz,x*-ar*.6,pusing>0?.6:1.2,zz+ar*3,pusing>0?90:78+Math.sin(me*5)*3);cam.rotation.z+=Math.sin(me*2.5)*.035}}
+function akhiriLari(f){jalan=null;el.classList.remove('lari');$('joy').classList.add('hide');joy.x=joy.y=0;$('knob').style.transform='';f()}
 
-// 2. rebut pemicu
-function rebut(){step(aktor.j,0,0);hadap(arah);getar(150);let n=0,x=0,v=1.1;kamera=dekat(1);
-panel('REBUT PEMICUNYA','Tekan REBUT saat garis putih ada di area hijau. Butuh 3 kali.',[['REBUT',null]])[0].onpointerdown=()=>{if(x>40&&x<60){n++;v+=.45;bunyi(500+n*150,.15);getar(60);teks.textContent=`Cengkeramanmu menguat (${n}/3)`;if(n==3)nego()}else if(++salah%3==0)kalah('Peganganmu lepas. Pemicu tertekan.');else{bunyi(100,.3,'sawtooth');teks.textContent='Meleset! Hati-hati.'}};
-const m=meter();m(38,24,'#3ecf6a');const g=m(0,1.5,'#fff');let t=0;jalan=dt=>{t+=dt*v*2.4;x=50+Math.sin(t)*49;g.style.left=x+'%'}}
+// 2. terdesak: menyandera, lalu negosiasi panjang
+function sandera(z,ar){ar=ar||Math.sign((z0>2?-19:22)-z0);jalan=null;cek=kejar;prop.forEach(o=>scene.remove(o));prop=[];
+z=Math.max(-18,Math.min(21,z));const h=rnd(P.filter(q=>q!==p&&q!==ally&&['Dewi','Bu Ratmi','Bu Lina','Tasya','Pak Harjo'].includes(q.n)));
+const s=standing(h.model);h.o.scale.setScalar(.001);korban={g:s.g,who:h};cab.remove(a.g);
+const b=standing(p.model);cab.remove(b.g);cab.add(a.g=b.g);aktor={g:b.g,j:gait(b.g,b.B),B:b.B,w:b.w};
+s.g.position.set(0,0,z-ar*.3);a.g.position.set(-.2*ar,0,z+ar*.02);s.g.rotation.y=a.g.rotation.y=ar>0?0:Math.PI;walkerZ=z;
+for(const S of['L','R']){const d=sisi(s,S);arah3(s.B,S+'UpperArm',S+'Forearm',d*.25,-.8,-.4);arah3(s.B,S+'Forearm',S+'Hand',-d*.6,.75,-.3)}
+arah3(s.B,'Neck','Head',.25,1,.1);
+const dR=sisi(b,'R'),dL=sisi(b,'L');arah3(b.B,'RUpperArm','RForearm',dR*.9,0,-.45);arah3(b.B,'RForearm','RHand',-dR*.25,.75,-.6);arah3(b.B,'LUpperArm','LForearm',dL*.1,-.35,-1);arah3(b.B,'LForearm','LHand',-dL*1,.1,-.5);
+a.g.updateMatrixWorld(true);s.g.updateMatrixWorld(true);const kepala=s.B.Head.getWorldPosition(V()).add(V(0,.07,0)),tangan=b.B.RHand.getWorldPosition(V());
+const pt=pistol(),sm=Math.sign(tangan.x-kepala.x)||1;pt.scale.setScalar(1.25);pt.position.copy(kepala).add(V(sm*.22,-.01,-ar*.08));pt.lookAt(kepala);
+jalan=()=>{s.g.position.x=Math.sin(jam*23)*.006;s.g.rotation.z=Math.sin(jam*5)*.025};
+kamera=()=>lihat(.32*ar+Math.sin(jam*.6)*.12,1.6,z-ar*1.55,-.05*ar,1.38,z,46);bunyi(70,1,'sawtooth',.3);getar(300);
+adegan([[p.n,`Terdesak, ${p.n} menyambar ${h.n} dan menempelkan pistol ke kepalanya.\n“MUNDUR! Satu langkah lagi, dia mati!”`],[h.n,'(Menangis, gemetar) “TOLONG!! Aku nggak mau mati… tolong aku!”']],()=>nego(h,z))}
+function nego(h,z){const M={dendam:['kakakmu','Kakakmu pantas didengar. Aku sendiri yang akan bersaksi.'],pecat:['pemecatanmu','Kamu lebih dari satu email pemecatan. Kita gugat mereka secara sah.'],bayar:['utangmu','Orang yang membayarmu tidak akan menyisakan saksi. Kamu juga.'],paksa:['anakmu','Anakmu butuh kamu hidup. Polisi bisa menjemputnya sekarang.']}[S.motif];
+const curhat={dendam:'Tiga tahun aku kirim surat soal kakakku. Tidak satu pun dibalas!',pecat:'Dua belas tahun! Dibuang lewat satu email!',bayar:'Utangku sudah dibayar. Aku tidak bisa mundur!',paksa:'Mereka pegang anakku! Kalau aku menyerah, dia mati!'}[S.motif];
+// tiap ronde: [ucapan, jawaban menenangkan, jawaban menekan, jawaban memancing putus asa]
+const R_=[['“Jangan sok jadi pahlawan! Kamu siapa?”','Aku penumpang, sama sepertimu. Aku cuma mau dengar.','Turunkan pistolmu, sekarang!','Orang yang akan memastikan kamu membusuk di penjara.'],
+['“Dengar? Tidak ada yang pernah mau dengar aku!”','Sekarang aku dengar. Ceritakan, pelan-pelan.','Simpan ceritamu untuk polisi.','Wajar. Siapa juga yang peduli sama kamu?'],
+[`“${curhat}”`,`Itu berat sekali. Soal ${M[0]}, kamu tidak harus memikulnya sendiri.`,'Itu bukan alasan menyakiti orang!','Sudah terlambat. Tidak ada yang bisa diperbaiki.'],
+[`(Sandera mulai menangis) “Diam! DIAM!”`,`Lihat ${h.n}. Dia tidak bersalah. Longgarkan sedikit saja.`,'Kamu pengecut, berlindung di balik orang lain!','Tembak saja kalau berani.'],
+['“Kalau aku lepaskan dia, kalian akan menghabisiku.”','Tidak ada yang akan menyentuhmu. Aku berdiri di depanmu.','Serka Budi sudah siap meringkusmu.','Hidupmu sudah tamat, apa pun pilihanmu.'],
+['“Beri aku satu alasan untuk tidak menekan pemicu ini.”',M[1],'Karena kamu akan dihukum lebih berat!','Tidak ada alasan. Terserah kamu.']];
+let i=0,percaya=0,marah=0,putus=0;
+const ronde=()=>{const[t,b,m,x]=R_[i];const pilih=(jenis)=>()=>{let r;if(jenis==0){percaya++;marah=Math.max(0,marah-.5);r='(Napasnya sedikit melambat.)';bunyi(440,.3)}else if(jenis==1){marah++;r='(Pistolnya ditekan lebih keras!)';bunyi(120,.4,'sawtooth');getar(200)}else{putus++;r='(Jempolnya bergerak ke pemicu bom…)';bunyi(70,.8,'sawtooth',.4);getar(400)}
+if(putus>=2)return meledak();if(marah>=3)return tembak(h);i++;panel(p.n,r,[['Lanjut',i<R_.length?ronde:()=>percaya>=4?menyerah(h,z):tembak(h)]])};
+panel(`Negosiasi ${i+1}/${R_.length}`,`${p.n}: ${t}`,mix([[b,0],[m,1],[x,2]]).map(([l,j])=>[l,pilih(j)]));const mt=meter();mt(0,percaya/6*100,'#3ecf6a')};ronde()}
+function tembak(h){$('fl').style.opacity=.9;boom();setTimeout(()=>$('fl').style.opacity=0,200);if(korban){korban.g.rotation.x=-1.4;korban.g.position.y=.2}panel('DOR!','');setTimeout(()=>kalah(`Negosiasi gagal. ${p.n} menembak ${h.n}.`),1600)}
+function meledak(){$('fl').style.opacity=1;boom();setTimeout(boom,250);panel('LEDAKAN','');setTimeout(()=>kalah(`Tidak ada yang selamat. ${p.n} meledakkan dirinya.`),1800)}
 
-// 3. negosiasi: motif pelaku menentukan berapa lama urutan kabel terlihat
-function nego(){jalan=null;kamera=dekat(.95);const J={dendam:'“Kakakmu pantas didengar. Aku akan bersaksi bersamamu.”',pecat:'“Mereka membuangmu. Jangan biarkan itu jadi akhir ceritamu.”',bayar:'“Orang yang membayarmu tidak akan menyisakan saksi.”',paksa:'“Anakmu butuh kamu hidup. Kita minta polisi menjemputnya.”'};
-const curhat={dendam:'“Tiga tahun aku kirim surat. Namanya bahkan tidak mereka sebut.”',pecat:'“Aku beri mereka seluruh masa mudaku. Balasannya satu email.”',bayar:'“Utangku lunas. Apa lagi yang penting?”',paksa:'“Kamu tidak mengerti… kalau ini gagal, yang kecil yang menanggung.”'};
-panel(p.n,curhat[S.motif]+'\n\nApa jawabanmu?',mix(Object.keys(J)).map(k=>[J[k],()=>{const tepat=k==S.motif;adegan([[p.n,tepat?'Bahunya turun. “…Kabelnya. Ingat baik-baik urutannya, aku cuma bilang sekali.”':'“Kamu tidak tahu apa-apa!” Ia meludahkan urutannya cepat sekali sambil tertawa.',dekat(1.2)]],()=>jinak(tepat))}]))}
+// 3. menyerah dan mengaku
+function menyerah(h,z){jalan=null;const ar=Math.sign((z0>2?-19:22)-z0);prop.forEach(o=>scene.remove(o));prop=[];
+cab.remove(korban.g);const k=standing(h.model);korban.g=k.g;k.g.position.set(.34,0,z+ar*.75);k.g.rotation.y=ar>0?Math.PI:0;for(const S of['L','R']){const d=sisi(k,S);arah3(k.B,S+'UpperArm',S+'Forearm',d*.2,-.6,-.6);arah3(k.B,S+'Forearm',S+'Hand',-d*.6,.8,-.2)}
+cab.remove(a.g);const b=standing(p.model);a.g=b.g;aktor={g:b.g,j:gait(b.g,b.B),B:b.B,w:b.w};b.g.position.set(0,0,z);b.g.rotation.y=ar>0?0:Math.PI;
+for(const S of['L','R']){arah3(b.B,S+'Thigh',S+'Calf',0,-1,-.35);arah3(b.B,S+'Calf',S+'Foot',0,0,1)}
+b.m.position.y+=.09-b.w('LCalf').y;let t=0;
+jalan=dt=>{t=Math.min(1,t+dt*.55);const e=t*t*(3-2*t);arah3(b.B,'Spine','Neck',0,1-e*1.15,-e);for(const S of['L','R']){const d=sisi(b,S);arah3(b.B,S+'UpperArm',S+'Forearm',d*.2,-1+e*.4,-e);arah3(b.B,S+'Forearm',S+'Hand',-d*.15*e,-1+e*.9,-e)}b.g.position.x=t==1?Math.sin(jam*17)*.008:0};
+const W=['Merah','Biru','Kuning'],u=mix([0,1,2]);urut=u;petunjuk=`${W[u[2]]} dicabut paling akhir. ${W[u[0]]} harus lebih dulu daripada ${W[u[1]]}.`;
+adegan([[p.n,`Pistolnya jatuh. ${h.n} berlari menjauh. ${p.n} berlutut, lalu bersujud sambil menangis.`,()=>lihat(-.34,1.3,z-ar*1.55,0,.42,z-ar*.2,52)],[p.n,'“Maaf… maafkan aku. Aku tidak sanggup lagi.”'],[p.n,`“${MOTIF[S.motif]}”`],[p.n,'“Masih ada satu lagi… BOM DI KAMAR MANDI. Satu menit! Aku sudah menyalakannya.”'],[p.n,`“Tiga kabel. ${petunjuk} Salah cabut, habis kita semua. CEPAT!”`]],()=>bom())}
 
-// 4. jinakkan bom
-function jinak(tepat){const W=[['Merah','#d8342c'],['Biru','#2563eb'],['Kuning','#d9a406'],['Hijau','#15924a'],['Putih','#8a93a0']],urut=mix([0,1,2,3,4]),detik=tepat?7:3.5;let t=detik,i=0,sisa=25,bip=0;
-kamera=()=>lihat(0,1.9,a.g.position.z-arah*1.6,0,.3,a.g.position.z,55);
-panel('JINAKKAN BOM',`Hafalkan urutan potong:\n${urut.map(k=>W[k][0]).join('  ›  ')}`);
-jalan=dt=>{t-=dt;atas.textContent=`HAFALKAN ${Math.ceil(t)}`;if(t>0)return;
-const bs=panel('','Potong kabelnya sesuai urutan.',mix([0,1,2,3,4]).map(k=>[W[k][0],null]).map((x,n)=>x));
-const acakW=mix([0,1,2,3,4]);bs.forEach((b,n)=>{const k=acakW[n];b.textContent=W[k][0];b.style.background=W[k][1];b.style.color='#fff';b.onclick=()=>{if(k===urut[i]){i++;b.disabled=true;b.style.opacity=.25;bunyi(700+i*120,.12);if(i==5)darat()}else kalah('Kabel yang salah.')}});
-jalan=dt=>{sisa-=dt;if((bip-=dt)<=0){bip=Math.max(.15,sisa/25);bunyi(1100,.06,'square',.1)}atas.textContent=`BOM 00:${String(Math.max(0,Math.ceil(sisa))).padStart(2,'0')}`;$('fl').style.opacity=sisa<8?Math.abs(Math.sin(sisa*6))*.15:0;if(sisa<=0)kalah('Waktu habis.')}}}
+// 4. bom di kamar mandi: lari ke toilet lalu cabut 3 kabel, total 60 detik
+function bom(){cek=bom;jalan=kamera=null;prop.forEach(o=>scene.remove(o));prop=[];
+const W=[['Merah',0xd8342c,'#d8342c'],['Biru',0x2563eb,'#2563eb'],['Kuning',0xeab308,'#b98a06']];const lamaU=String(urut);do urut=mix([0,1,2]);while(String(urut)==lamaU);const[A_,B_,C_]=urut.map(k=>W[k][0]);
+petunjuk=rnd([`${C_} dicabut paling akhir. ${A_} harus lebih dulu daripada ${B_}.`,`${B_} ada di tengah. Jangan mulai dari ${C_}.`,`Jangan mulai dari ${B_} atau ${C_}. Sisakan ${C_} untuk terakhir.`,`${A_} paling pertama. ${C_} baru boleh setelah ${B_}.`]);
+wc.open=true;let sisa=60,bip=0,z=Math.min(21,a.g.position.z),x=0,i=0,tiba=false;
+// pakai kloset asli di ruang toilet
+const kl=cab.children.find(o=>{const q=o.geometry&&o.geometry.parameters;return q&&q.radiusTop==.22&&q.radiusBottom==.16}).getWorldPosition(V()),bx=kl.x,zk=kl.z;
+taruh(new T.CircleGeometry(.17,28),0x0d1216,bx,.462,zk).rotation.x=-Math.PI/2;
+const tutup=taruh(new T.CylinderGeometry(.23,.23,.035,28),0xf4f6f7,bx,.5,zk),buka=()=>{tutup.position.set(bx,.72,zk+.2);tutup.rotation.x=-1.45};
+const bm=new T.Group();bm.position.set(bx,.3,zk);bm.scale.setScalar(.8);bm.visible=false;scene.add(bm);prop.push(bm);const isiBom=(geo,c,x,y,z)=>{const o=new T.Mesh(geo,new T.MeshStandardMaterial({color:c,roughness:.6}));o.position.set(x,y,z);bm.add(o);return o};
+for(const x of[-.1,0,.1]){isiBom(new T.CylinderGeometry(.047,.047,.34,16),0xa8261c,x,0,0).rotation.z=Math.PI/2*0}
+for(const y of[-.1,.1])isiBom(new T.BoxGeometry(.31,.035,.11),0x111111,0,y,0);isiBom(new T.BoxGeometry(.22,.11,.04),0x23262b,0,0,-.07);
+const lc=document.createElement('canvas');lc.width=256;lc.height=96;const lk=lc.getContext('2d'),tx=new T.CanvasTexture(lc),layar=new T.Mesh(new T.PlaneGeometry(.19,.075),new T.MeshBasicMaterial({map:tx}));layar.position.set(0,0,-.092);layar.rotation.y=Math.PI;bm.add(layar);
+const kabel=W.map((w,k)=>{const x=(1-k)*.07;const o=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([V(x,.17,-.02),V(x*2.4,.24,-.09),V(x*2,.09,-.14),V(x,.04,-.095)]),24,.008,8),new T.MeshBasicMaterial({color:w[1]}));bm.add(o);return o});let naik=0;
+const detak=dt=>{sisa-=dt;if((bip-=dt)<=0){bip=Math.max(.15,sisa/45);bunyi(1100,.06,'square',.1)}lk.fillStyle='#1a0303';lk.fillRect(0,0,256,96);lk.fillStyle='#ff3b30';lk.font='bold 68px monospace';lk.textAlign='center';lk.fillText('00:'+String(Math.max(0,Math.ceil(sisa))).padStart(2,'0'),128,72);tx.needsUpdate=true;if(naik){bm.visible=true;bm.position.y=Math.min(.82,bm.position.y+dt*.55);buka()}atas.textContent=`BOM TOILET 00:${String(Math.max(0,Math.ceil(sisa))).padStart(2,'0')}`;$('fl').style.opacity=sisa<10?Math.abs(Math.sin(sisa*6))*.18:0;if(sisa<=0){jalan=null;el.classList.remove('lari');$('joy').classList.add('hide');meledak()}};
+panel('','LARI KE TOILET! Dorong analog ke atas.');el.classList.add('lari');$('joy').classList.remove('hide');$('joy').style.zIndex=40;
+kamera=()=>tiba?lihat(bx*.45,1.4,zk-1.15,bx,naik?.75:.42,zk,58):lihat(x,1.55+Math.sin(z*5)*.03,z,x*.5,1.3,z+3,72);
+jalan=dt=>{detak(dt);if(tiba||!jalan)return;z+=Math.max(0,(keys.KeyW||keys.ArrowUp?1:0)-joy.y)*dt*3.2;x=Math.max(-.4,Math.min(.4,x-joy.x*dt));
+if(z>=24.6){tiba=true;el.classList.remove('lari');$('joy').classList.add('hide');joy.x=joy.y=0;
+const potong=()=>{naik=1;const bs=panel('',`Bom terangkat. “${petunjuk}”`,W.map(w=>['Cabut '+w[0],null]));bs.forEach((b,k)=>{b.style.background=W[k][2];b.style.color='#fff';b.onclick=()=>{if(k===urut[i]){i++;b.disabled=true;b.style.opacity=.3;kabel[k].position.set(0,.09,-.06);bunyi(600+i*200,.2);if(i==3){jalan=null;$('fl').style.opacity=0;darat()}}else{jalan=null;meledak()}}})};
+panel('','Sepi… tidak terlihat apa-apa. Terdengar bunyi “bip” dari dalam kloset.',[['Buka tutup kloset',()=>{buka();bunyi(200,.2);panel('','Ada bom dijejalkan jauh di dalam lubang kloset!',[['Tarik bom keluar',potong]])}]])}}}
 
 // 5. pendaratan darurat
-function darat(){$('fl').style.opacity=0;mode='title';adegan([['Kapten Arman','“Ledakan kecil tadi merusak hidrolik! Aku butuh kamu di kursi kopilot. Jaga sayapnya tetap rata!”',()=>lihat(9,43,9,0,40,0)]],()=>{
+function darat(){$('fl').style.opacity=0;mode='title';adegan([['Kapten Arman','“Turbulensi berat merusak hidrolik! Aku butuh kamu di kursi kopilot. Jaga sayapnya tetap rata!”',()=>lihat(9,43,9,0,40,0)]],()=>{
 landasan=new T.Group();const kotak=(w,h,d,c,x,z)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshBasicMaterial({color:c}));m.position.set(x,0,z);landasan.add(m)};
 kotak(140,.2,9,0x39404a,0,0);for(let x=-68;x<70;x+=6){kotak(2.5,.25,.3,0xffffff,x,0);kotak(.4,.5,.4,0xffd45a,x,4.3);kotak(.4,.5,.4,0xffd45a,x,-4.3)}landasan.position.y=24;scene.add(landasan);
 let miring=0,v=0,maju=0,tekan=0,t=0;const bs=panel('MENDARAT','Tahan KIRI atau KANAN (bisa panah keyboard) supaya garis tetap di tengah.',[['◀ KIRI',null],['KANAN ▶',null]]);
@@ -665,11 +731,37 @@ g.style.left=50+miring*50+'%';pr.style.width=Math.min(100,maju*100)+'%';const y=
 kamera=()=>{lihat(11,y+3,cam.aspect<1?14/cam.aspect:11,0,y,0,60);ext.rotation.x=miring*.6};
 if(Math.abs(miring)>=1)kalah('Sayap menghantam. Pesawat terbalik.');else if(maju>=1)tamatAkhir()}})}
 
-function tamatAkhir(){jalan=null;bunyi(523,1,'triangle');setTimeout(()=>bunyi(784,1.5,'triangle'),300);let s=0;kamera=dt=>{s+=dt*.12;ext.rotation.x=0;lihat(Math.cos(s)*13,29,Math.sin(s)*13,0,25.6,0,60)};
+function tamatAkhir(){jalan=kamera=null;diam();if(korban){cab.remove(korban.g)}cab.remove(a.g);
+const G=24.1,sk=.36,anim=[];ext.position.y=25.6;ext.rotation.set(0,0,0);bunyi(523,1,'triangle');
+const bok=(w,h,d,c,x,y,z)=>taruh(new T.BoxGeometry(w,h,d),c,x,y,z);
+bok(30,.1,9,0x565d66,0,G-.06,6);for(let i=0;i<9;i++)bok(.34,.05,.55,0xcfd6de,.6,25.2-i*.13,.95+i*.2);
+for(const dx of[.42,.78]){const r=bok(.03,.04,2,0xf2b90c,dx,25,1.75);r.rotation.x=.58}
+const orang=(model,x,z,hadap,seragam)=>{const s=standing(model);scene.add(s.g);prop.push(s.g);s.g.scale.setScalar(sk);s.g.position.set(x,G,z);s.g.rotation.y=0;const j=gait(s.g,s.B);s.g.rotation.y=hadap;
+if(seragam)s.m.traverse(o=>{if(o.isMesh&&/body/.test(o.material.name)){o.material=o.material.clone();o.material.color.set(seragam)}});return{g:s.g,j,s}};
+const M=n=>(P.find(q=>q.n==n)||P[1]).model;
+const mobil=(x,z,c,lampu)=>{bok(1.1,.28,.55,c,x,G+.24,z);bok(.6,.22,.52,c,x-.08,G+.48,z);bok(.5,.13,.54,0x223047,x-.08,G+.5,z);for(const a_ of[-.35,.35])for(const b_ of[-.28,.28])taruh(new T.CylinderGeometry(.13,.13,.08,14),0x0b0b0b,x+a_,G+.13,z+b_).rotation.x=Math.PI/2;
+if(lampu){const l=bok(.14,.09,.14,0xff2020,x-.2,G+.64,z),r=bok(.14,.09,.14,0x2050ff,x+.04,G+.64,z);anim.push(t=>{const n=Math.sin(t*9)>0;l.visible=n;r.visible=!n})}};
+mobil(3.6,3.4,0x14336b,1);mobil(4.4,5,0x14336b,1);mobil(-3.6,3.2,0xf4f6f8,1);mobil(-4.2,5.2,0x4a7a3a,1);mobil(-1.6,6.3,0xd99a1c);mobil(1.4,6.6,0xc9cdd2);
+for(let i=0;i<5;i++)orang(M('Serka Budi'),-2.4+i*.42,3.9+i%2*.2,0);
+for(const x of[2.3,2.8,3.1])orang(M('Kapten Arman'),x,4.1,0,0x3a4f8f);
+for(const x of[-.3,1.6])orang(M('Dimas'),x,3.5,0,0xd8e040);
+['Rudi','Tasya','Bu Lina','Bayu','Nadia'].forEach((n,i)=>{const x=-1.3+i*.6,w=orang(M(n),x,5,0);bok(.12,.09,.12,0x111111,x,G+.47,4.86);const f=taruh(new T.SphereGeometry(.05,8,8),0xffffff,x,G+.52,4.8);anim.push(t=>f.visible=Math.sin(t*7+i*2.3)>.93)});
+const jalur=(o,pts,mulai,v=.75)=>{let i=0,ph=0,t=-mulai;o.g.position.set(...pts[0]);o.g.visible=false;anim.push((_,dt)=>{if((t+=dt)<0)return;o.g.visible=true;const q=pts[i+1];if(!q){step(o.j,0,0);return}const d=V(...q).sub(o.g.position),L=d.length();if(L<v*dt){o.g.position.set(...q);i++}else{o.g.position.addScaledVector(d,v*dt/L);o.g.rotation.y=Math.atan2(-d.x,-d.z);step(o.j,ph+=dt*9,1)}})};
+const turun=(x,z)=>[[.6,25.22,.8],[.6,G,2.75],[x,G,z]];
+P.filter(q=>q!==p&&q.n!='Kapten Arman').slice(0,8).forEach((q,i)=>jalur(orang(q.model,0,0,0),turun(-1.2+i%4*.55,2.9+Math.floor(i/4)*.3),i*1.1));
+const tahanan=[orang(p.model,0,0,0),orang(M('Kapten Arman'),0,0,0,0x3a4f8f),orang(M('Serka Budi'),0,0,0)];
+let digiring=false;const giring=()=>{if(digiring)return;digiring=true;tahanan.forEach((o,i)=>jalur(o,[[.6,25.22,.8],[.6,G,2.75],[3+(i?i*.3-.4:0),G,3.85]],i*.35,.6))};tahanan.forEach(o=>o.g.visible=false);
+let jm=0;jalan=dt=>{jm+=dt;for(const f of anim)f(jm,dt);ext.position.y=25.6;ext.rotation.set(0,0,0)};
+const kam=(px,py,pz,x,y,z,f)=>()=>lihat(px+Math.sin(jm*.3)*.25,py,pz,x,y,z,f);
 const nilai=salah==0&&loop<=2?'S':salah<=1&&loop<=4?'A':salah<=4?'B':'C';
-adegan([['14.26',`Roda menyentuh landasan. Jam tanganmu, yang selama ini berhenti di 14.10, bergerak lagi.`],[p.n,`Sebelum dibawa petugas, ia menoleh. “${MOTIF[S.motif]}”`],['Nadia',p===ally?'Kursinya kosong. Yang tertinggal secarik kertas: “Terima kasih sudah menghentikanku.”':'“Kalau besok aku terbangun di pesawat ini lagi, aku cari kamu duluan.”'],['Ruang kedatangan','Bu Ratmi berlari mengejar wisuda anaknya. Serka Budi dipeluk anaknya. Anton akhirnya menemukan toilet yang tenang.'],[`Peringkat ${nilai}`,`Selesai dalam ${loop} putaran dengan ${salah} kesalahan di klimaks.`]],()=>{bersihkan();salah=0;loop=0;screen('Flight 00 mendarat','Satu penerbangan, semua selamat.','Main lagi, pelaku baru',start)})}
+adegan([['14.26 · Mendarat','Polisi, tentara, petugas bandara, dan wartawan sudah mengepung pesawat.',kam(5,27.6,9.5,0,24.9,1.5,55)],
+['Evakuasi','Satu per satu penumpang menuruni tangga.',kam(2.7,25.5,4.3,.4,24.6,1.7,46)],
+[p.n,'Dikawal polisi dan tentara, pelaku digiring ke mobil tahanan.',()=>{giring();lihat(3.2,25.3,6.2,1.6,24.5,2.8,45)}],
+['Wartawan','“Benarkah penumpang sendiri yang menjinakkan bomnya?!”',kam(.2,25.2,3.2,-.1,24.45,5,58)],
+[`Peringkat ${nilai}`,`Selesai dalam ${loop} putaran dengan ${salah} kesalahan di klimaks.`,kam(-6,28,10,0,24.8,2,58)]],()=>{bersihkan();salah=0;loop=0;screen('Flight 00 mendarat','Satu penerbangan, semua selamat.','Main lagi, pelaku baru',start)})}
+
 }
-tamat=p=>{salah=0;tz.textContent='';tz.classList.add('hide');bersih();klimaks(p)};
+tamat=p=>{salah=0;urut=null;tz.textContent='';tz.classList.add('hide');bersih();klimaks(p)};
 })();
 $('go').onclick=start;$('skip').onclick=()=>{$('cap').classList.add('hide');$('skip').classList.add('hide');wake()};$('act').onclick=interact;
 $('note').onclick=()=>{if(mode=='walk')talk(null,(clues.length?clues.map((c,i)=>(i+1)+'. '+c).join('\n'):'Belum ada petunjuk. Tanya penumpang apakah mereka mengalami guncangan tadi. Hanya sebagian yang ingat.')+' '+(!ally.join?'Cari orang yang juga ingat ledakan.':!talked?'Bicara dengan pramugara di ujung kabin VIP.':'Sekarang kamu bisa menuduh.'),[['Tutup',walk]])};
