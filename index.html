@@ -1019,7 +1019,7 @@ if(s==14&&(n>>4)%2)nada(880,berikut,1.1,.03,'sine',830);n++;berikut+=ketuk}},90)
 for(const ev of['pointerdown','keydown','touchend'])addEventListener(ev,mulai,true);
 const b=document.createElement('button');b.textContent='🔊';b.setAttribute('aria-label','Musik');b.style.cssText='position:fixed;right:8px;top:calc(env(safe-area-inset-top,0px) + 120px);z-index:60;padding:6px 10px;opacity:.75';b.onclick=()=>{bisu=!bisu;b.textContent=bisu?'🔇':'🔊'};document.body.append(b)})();
 // menuduh butuh bukti cukup
-{const tuduh=accuse;accuse=p=>{const punya=wit.flatMap(q=>q.clue||[]).filter(c=>clues.includes(c)).length;if(punya<6)return talk(p,`Buktimu belum cukup untuk menuduh siapa pun (${punya}/8 ciri, minimal 6). Cari lebih banyak saksi.`,[['Lanjut menyelidiki',walk]]);tuduh(p)}}
+{const tuduh=accuse;accuse=p=>{const punya=clues.length;/* sama dengan angka Petunjuk di layar */if(punya<6)return talk(p,`Buktimu belum cukup untuk menuduh siapa pun (${punya} petunjuk, minimal 6). Cari lebih banyak saksi.`,[['Lanjut menyelidiki',walk]]);tuduh(p)}}
 /* ==== tulisan studio + buka bagasi dengan tangan ==== */
 {const tulisan=(latar,warna,w,h,ukuran)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const k=c.getContext('2d');if(latar){k.fillStyle=latar;k.fillRect(0,0,w,h)}k.fillStyle=warna;k.font=`800 ${ukuran}px sans-serif`;k.textAlign='center';k.textBaseline='middle';k.fillText('EXECREATION STUDIO',w/2,h/2,w*.94);const t=new T.CanvasTexture(c);t.anisotropy=8;return t};
 const rak=()=>cab.children.filter(o=>o.isMesh&&Math.abs(o.position.y-2.08)<.01);
